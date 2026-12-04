@@ -11,27 +11,29 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "BCP 47", targets: ["BCP 47"])
+        .library(name: "IETF BCP 47", targets: ["IETF BCP 47"])
     ],
     dependencies: [
         .package(
             url: "https://github.com/rule-codes/standard-library-extensions",
             branch: "main"
         ),
+        .package(url: "https://github.com/rule-codes/ietf-bcp", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5646", branch: "main"),
     ],
     targets: [
         .target(
-            name: "BCP 47",
+            name: "IETF BCP 47",
             dependencies: [
+                .product(name: "IETF BCP", package: "ietf-bcp"),
                 .product(name: "RFC 5646", package: "ietf-rfc-5646"),
                 .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
             ]
         ),
         .testTarget(
-            name: "BCP 47 Tests",
+            name: "IETF BCP 47 Tests",
             dependencies: [
-                .target(name: "BCP 47")
+                .target(name: "IETF BCP 47")
             ]
         ),
     ],
