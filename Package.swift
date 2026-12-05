@@ -26,7 +26,7 @@ let package = Package(
             name: "IETF BCP 47",
             dependencies: [
                 .product(name: "IETF BCP", package: "ietf-bcp"),
-                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
                 .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
             ]
         ),

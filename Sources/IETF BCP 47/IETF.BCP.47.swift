@@ -1,5 +1,5 @@
 public import IETF_BCP
-public import RFC_5646
+public import IETF_RFC_5646
 
 extension IETF.BCP {
     /// BCP 47: Tags for Identifying Languages

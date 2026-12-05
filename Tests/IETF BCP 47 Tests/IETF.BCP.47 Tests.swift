@@ -15,7 +15,7 @@ extension IETF.BCP.`47` {
 extension IETF.BCP.`47`.Test.Unit {
 
     @Test
-    func `BCP47: Simple language codes work via BCP47 namespace`() throws {
+    func `BCP47: Simple language codes work via IETF.BCP.47 namespace`() throws {
         let english = try IETF.BCP.`47`.Tag("en")
         #expect(english.value == "en")
         #expect(english.language.description == "en")
@@ -28,21 +28,21 @@ extension IETF.BCP.`47`.Test.Unit {
     }
 
     @Test
-    func `BCP47: Language with region via BCP47 namespace`() throws {
+    func `BCP47: Language with region via IETF.BCP.47 namespace`() throws {
         let enUS = try IETF.BCP.`47`.Tag("en-US")
         #expect(enUS.value == "en-US")
         #expect(enUS.language.description == "en")
     }
 
     @Test
-    func `BCP47: Language with script via BCP47 namespace`() throws {
+    func `BCP47: Language with script via IETF.BCP.47 namespace`() throws {
         let zhHans = try IETF.BCP.`47`.Tag("zh-Hans")
         #expect(zhHans.value == "zh-Hans")
         #expect(zhHans.language.description == "zh")
     }
 
     @Test
-    func `BCP47: Complex tags via BCP47 namespace`() throws {
+    func `BCP47: Complex tags via IETF.BCP.47 namespace`() throws {
         let zhHansCN = try IETF.BCP.`47`.Tag("zh-Hans-CN")
         #expect(zhHansCN.value == "zh-Hans-CN")
         #expect(zhHansCN.language.description == "zh")
@@ -57,7 +57,7 @@ extension IETF.BCP.`47`.Test.Unit {
     }
 
     @Test
-    func `BCP47: Codable round-trip via BCP47 namespace`() throws {
+    func `BCP47: Codable round-trip via IETF.BCP.47 namespace`() throws {
         let original = try IETF.BCP.`47`.Tag("zh-Hans-CN")
         let encoder = JSONEncoder()
         let data = try encoder.encode(original)
@@ -71,7 +71,7 @@ extension IETF.BCP.`47`.Test.Unit {
 extension IETF.BCP.`47`.Test.`Edge Case` {
 
     @Test
-    func `BCP47: Errors work via BCP47 namespace`() {
+    func `BCP47: Errors work via IETF.BCP.47 namespace`() {
         #expect(throws: IETF.BCP.`47`.Error.emptyTag) {
             try IETF.BCP.`47`.Tag("")
         }
