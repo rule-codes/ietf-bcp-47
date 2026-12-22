@@ -14,10 +14,6 @@ let package = Package(
         .library(name: "IETF BCP 47", targets: ["IETF BCP 47"])
     ],
     dependencies: [
-        .package(
-            url: "https://github.com/rule-codes/standard-library-extensions",
-            branch: "main"
-        ),
         .package(url: "https://github.com/rule-codes/ietf-bcp", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5646", branch: "main"),
     ],
@@ -27,7 +23,6 @@ let package = Package(
             dependencies: [
                 .product(name: "IETF BCP", package: "ietf-bcp"),
                 .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
-                .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
             ]
         ),
         .testTarget(
