@@ -18,34 +18,34 @@ extension IETF.BCP.`47`.Test.Unit {
     func `BCP47: Simple language codes work via IETF.BCP.47 namespace`() throws {
         let english = try IETF.BCP.`47`.Tag("en")
         #expect(english.value == "en")
-        #expect(english.language.description == "en")
+        #expect(english.language?.description == "en")
 
         let french = try IETF.BCP.`47`.Tag("fr")
-        #expect(french.language.description == "fr")
+        #expect(french.language?.description == "fr")
 
         let german = try IETF.BCP.`47`.Tag("de")
-        #expect(german.language.description == "de")
+        #expect(german.language?.description == "de")
     }
 
     @Test
     func `BCP47: Language with region via IETF.BCP.47 namespace`() throws {
         let enUS = try IETF.BCP.`47`.Tag("en-US")
         #expect(enUS.value == "en-US")
-        #expect(enUS.language.description == "en")
+        #expect(enUS.language?.description == "en")
     }
 
     @Test
     func `BCP47: Language with script via IETF.BCP.47 namespace`() throws {
         let zhHans = try IETF.BCP.`47`.Tag("zh-Hans")
         #expect(zhHans.value == "zh-Hans")
-        #expect(zhHans.language.description == "zh")
+        #expect(zhHans.language?.description == "zh")
     }
 
     @Test
     func `BCP47: Complex tags via IETF.BCP.47 namespace`() throws {
         let zhHansCN = try IETF.BCP.`47`.Tag("zh-Hans-CN")
         #expect(zhHansCN.value == "zh-Hans-CN")
-        #expect(zhHansCN.language.description == "zh")
+        #expect(zhHansCN.language?.description == "zh")
     }
 
     @Test
